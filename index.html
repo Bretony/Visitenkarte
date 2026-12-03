@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>george — PestePoze | Carte de Vizită</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="card-stage">
+      <!-- Cartea de vizită propriu-zisă -->
+      <section class="business-card" id="businessCard">
+        <!-- <div class="card-accent-bar"></div> -->
+
+        <div class="card-top">
+          <div class="brand-badge">
+            <img src="icon-512.png" alt="Sigla PestePoze" class="brand-logo" />
+            <span class="brand-name">PestePoze</span>
+          </div>
+          <span class="brand-tag">APP</span>
+        </div>
+
+        <div class="card-middle">
+          <div class="person-info">
+            <h1 class="person-name">george</h1>
+            <p class="person-role">web - photo app &amp; not only</p>
+
+             <!-- Fanta orizontală cu deschidere în stânga -->
+            <div class="card-slot-cutout"></div>
+
+            <a href="mailto:1georgepopescu@gmail.com" class="person-email">
+              ✉ 1georgepopescu@gmail.com
+            </a>
+          </div>
+
+          <div class="qr-box">
+  <div class="qr-frame" id="qrFrame">
+    <img src="qrcode.png" alt="Cod QR" class="qr-static-img" />
+  </div>
+  <span class="qr-caption">Scanează pentru instalare</span>
+</div>
+
+        </div>
+
+        <div class="card-bottom">
+          <span>©george</span>
+          <span>Coding2go</span>
+        </div>
+      </section>
+
+      <!-- Buton discret sub card pentru a salva cartea ca poză PNG (pentru WhatsApp) -->
+      <div class="card-actions">
+        <button type="button" id="downloadPngBtn" class="action-btn">
+          ⬇ Salvează ca imagine (PNG)
+        </button>
+      </div>
+    </main>
+<script src="https://jsdelivr.net"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,290 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100dvh;
+  background: radial-gradient(circle at top, #1e88e5 0%, #0d47a1 100%);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* padding: 20px; */
+}
+
+.card-stage {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ==========================================================================
+   CARTEA DE VIZITĂ (FORMAT 1.6:1 ELEGANT)
+   ========================================================================== */
+.business-card {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(145deg, #ffffff 0%, #f4f9ff 100%);
+  border-radius: 20px;
+  border: 3px solid orange;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+  padding: 22px 24px 18px 24px;
+  overflow: hidden;
+  display: flex;
+  margin-left: 30px;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Banda verticală decorativă din stânga: 15px */
+.card-accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 15px;
+  background: linear-gradient(180deg, #1565c0 0%, darkorange 100%);
+  z-index: 1;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  object-fit: contain;
+  border: 1.5px solid orange;
+  background: #ffffff;
+  padding: 2px;
+}
+
+.brand-name {
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #1565c0;
+  letter-spacing: 0.4px;
+}
+
+.brand-tag {
+  background: #fff3e0;
+  color: #e65100;
+  border: 1.5px solid orange;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 20px;
+  letter-spacing: 0.8px;
+}
+
+/* Zona centrală: Datele tale în stânga + QR în dreapta */
+.card-middle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.person-name {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #0d47a1;
+  line-height: 1.1;
+}
+
+/* Textul lăbărțat (letter-spacing) ca să ajungă exact la capătul lui gmail.com */
+.person-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  gap: 6px;
+}
+
+
+.person-email:hover {
+  color: #1565c0;
+  text-decoration: underline;
+}
+
+/* Zona QR Code cu siglă în mijloc */
+.qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.qr-frame {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  background: #ffffff;
+  padding: 7px;
+  border-radius: 14px;
+  border: 2px solid #1565c0;
+  box-shadow: 0 6px 16px rgba(13, 71, 161, 0.18);
+}
+
+#qrcode {
+  width: 100%;
+  height: 100%;
+}
+
+.qr-center-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  background: #ffffff;
+  padding: 2px;
+  border-radius: 5px;
+  border: 1.5px solid orange;
+  pointer-events: none;
+}
+
+.qr-caption {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #1565c0;
+  text-align: center;
+}
+
+/* Subsolul cărții de vizită */
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(21, 101, 192, 0.15);
+  padding-top: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #546e7a;
+}
+
+/* Butonul extern de descărcare PNG */
+.card-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.action-btn {
+  background: orange;
+  color: #1e2711;
+  border: 2px solid #ffffff;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.action-btn:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+/* ==========================================================================
+   FANTA ORIZONTALĂ CU DESCHIDERE ÎN STÂNGA (DEASUPRA EMAIL-ULUI)
+   ========================================================================== */
+/* Fanta orizontală: înălțime dublă (32px), contopită cu banda din stânga -> spre albastru */
+/* Fanta se întinde până fix pe linia verticală unde se termină gmail.com */
+/* 3. Fanta se oprește exact la capătul din dreapta al adresei de email */
+.person-info {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: fit-content; /* Containerul ia fix lățimea celui mai lat element (email-ul) */
+  gap: 6px;
+}
+
+/* 1. Adresa de email dictează lățimea exactă */
+.person-email {
+  margin-top: 4px;
+  font-size: 0.86rem;
+  color: #1e2711;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 2. Textul portocaliu se întinde singur de la stânga la dreapta (100% CSS, fără JS!) */
+.person-role {
+  width: 100%;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #e65100;
+  line-height: 1.3;
+  text-align: justify;
+  text-align-last: justify; /* Întinde automat spațiile dintre cuvinte până la capătul liniei! */
+}
+
+/* 3. Fanta ia automat 100% din lățimea email-ului + cei 20px din stânga */
+.card-slot-cutout {
+  position: relative;
+  margin-left: -24px; /* Lipită exact de bordura stângă a cardului */
+  margin-top: 8px;
+  margin-bottom: 6px;
+  width: calc(100% + 30px); /* Aliniată fix cu capătul din dreapta al email-ului */
+  height: 32px;
+  background: linear-gradient(90deg, #ff9800 0%, #5c769a 45%, #0d47a1 100%);
+  border-top: 2px solid orange;
+  border-right: 2px solid orange;
+  border-bottom: 2px solid orange;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.28);
+  z-index: 2;
+}
+
+/* Adaptare pentru telefoane înguste */
+@media (max-width: 400px) {
+  .card-middle {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .person-info {
+    align-items: center;
+  }
+
+  .qr-frame {
+    width: 140px;
+    height: 140px;
+  }
+
+  .qr-center-logo {
+    width: 28px;
+    height: 28px;
+  }
+  .qr-center-logo {
+  display: none;
+}
+}
+.qr-static-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+}
